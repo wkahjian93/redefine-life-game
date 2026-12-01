@@ -1,5 +1,5 @@
 // Offline support: caches the whole game on first load. Bump VERSION when files change.
-const VERSION = 'rlg-v20';
+const VERSION = 'rlg-v21';
 const FILES = ['./', 'index.html', 'styles.css', 'data.js', 'rules.js', 'i18n.js', 'sound.js', 'cards.js', 'movie.js', 'scenes.js', 'chase.js', 'concepts.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'logo.png', 'logo-mark.png'];
 // recorded narration files (voice/index.json) are cached too, so the agent's voice works offline
 const voiceFiles = () => fetch('voice/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { en: {}, zh: {} }).then(j => ['voice/index.json', ...['en', 'zh'].flatMap(l => Object.values(j[l] || {}).map(f => 'voice/' + l + '/' + f))]).catch(() => []);
